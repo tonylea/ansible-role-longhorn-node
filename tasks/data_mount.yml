@@ -7,6 +7,7 @@
   ansible.builtin.command: blkid --match-tag UUID --output value {{ longhorn_node_data_device }}
   register: longhorn_node_data_uuid
   changed_when: false
+  check_mode: false
 
 - name: Mount Longhorn's storage
   ansible.posix.mount:
