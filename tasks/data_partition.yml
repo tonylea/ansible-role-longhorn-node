@@ -7,6 +7,7 @@
   ansible.builtin.command: lsblk --noheadings --output PKNAME {{ longhorn_node_root_device }}
   register: longhorn_node_disk_name
   changed_when: false
+  check_mode: false
 
 - name: Find the root partition's number
   ansible.builtin.slurp:
@@ -17,6 +18,7 @@
   ansible.builtin.command: blockdev --getsize64 {{ longhorn_node_root_device }}
   register: longhorn_node_root_bytes
   changed_when: false
+  check_mode: false
 
 - name: Note the disk and the root partition's target size
   ansible.builtin.set_fact:
@@ -47,6 +49,7 @@
   ansible.builtin.command: sfdisk --json {{ longhorn_node_disk }}
   register: longhorn_node_table
   changed_when: false
+  check_mode: false
 
 - name: Note whether Longhorn's partition exists
   ansible.builtin.set_fact:
@@ -77,6 +80,7 @@
   ansible.builtin.command: sfdisk --json {{ longhorn_node_disk }}
   register: longhorn_node_table
   changed_when: false
+  check_mode: false
 
 - name: Note Longhorn's partition
   ansible.builtin.set_fact:
