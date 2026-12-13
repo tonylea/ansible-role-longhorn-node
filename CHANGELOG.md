@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.2.2](https://github.com/tonylea/ansible-role-longhorn-node/compare/v1.2.1...v1.2.2) (2026-12-13)
+
+### Bug Fixes
+
+* run the read-only tasks in check mode so a dry run completes ([a4f9c55](https://github.com/tonylea/ansible-role-longhorn-node/commit/a4f9c55042b795f281c3a3cdc968ec657795136b))
+
 ## [1.2.1](https://github.com/tonylea/ansible-role-longhorn-node/compare/v1.2.0...v1.2.1) (2026-11-12)
 
 ### Bug Fixes
