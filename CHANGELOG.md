@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [2.0.2](https://github.com/tonylea/ansible-role-longhorn-node/compare/v2.0.1...v2.0.2) (2026-12-31)
+
+### Bug Fixes
+
+* run the package tasks in a dry run without probing for python3-apt ([156f54e](https://github.com/tonylea/ansible-role-longhorn-node/commit/156f54e859864f55ed1e0674d250872f837e1a98))
+
 ## [2.0.1](https://github.com/tonylea/ansible-role-longhorn-node/compare/v2.0.0...v2.0.1) (2026-12-31)
 
 ### Bug Fixes
