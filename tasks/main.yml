@@ -15,7 +15,7 @@
 - name: Refresh the package lists, which a dry run needs to find packages on a fresh host
   ansible.builtin.apt:
     update_cache: true
-    cache_valid_time: 3600
+  changed_when: false
   check_mode: false
   when: ansible_check_mode and longhorn_node_apt_module.rc == 0
 
