@@ -2,6 +2,22 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [2.0.1](https://github.com/tonylea/ansible-role-longhorn-node/compare/v2.0.0...v2.0.1) (2026-12-31)
+
+### Bug Fixes
+
+* refresh the package lists in a dry run even when apt's cache looks recent ([7349623](https://github.com/tonylea/ansible-role-longhorn-node/commit/734962367f45ef45dae0d84395db3c06d072bd28))
+* refresh the package lists in a dry run so a fresh host can find its packages ([2cfd487](https://github.com/tonylea/ansible-role-longhorn-node/commit/2cfd487b4f03895d55bbf2c4cd24cfec715a32e7))
+* refresh the package lists once, in every run, and check for iscsid by its file ([b8e8dac](https://github.com/tonylea/ansible-role-longhorn-node/commit/b8e8dacd1f93e8cbd3bedc72be63506898eecdd3))
+* skip apt in a dry run on a node without python3-apt ([81bee18](https://github.com/tonylea/ansible-role-longhorn-node/commit/81bee188c52ad3c1a357d98883cf8162e0322f5d))
+* skip tasks that need what a real run creates when dry-running a fresh node ([12be717](https://github.com/tonylea/ansible-role-longhorn-node/commit/12be7173d845ddd78f07380bb1c82ad1c27a6e1f))
+* tolerate only blkid's no-filesystem result in a dry run ([11a6935](https://github.com/tonylea/ansible-role-longhorn-node/commit/11a6935d05740c1fc05f30529c095652f8622187))
+
+### Documentation
+
+* say CI dry-runs the role on fresh hosts before converging ([c21c6fa](https://github.com/tonylea/ansible-role-longhorn-node/commit/c21c6fa6fcf432e2fcb1f413c914b686ec04adec))
+* say every run refreshes apt's package lists, not only a dry run ([f8fe244](https://github.com/tonylea/ansible-role-longhorn-node/commit/f8fe2442727fa3228adbb32a13a1975912cfff36))
+
 ## [2.0.0](https://github.com/tonylea/ansible-role-longhorn-node/compare/v1.2.2...v2.0.0) (2026-12-31)
 
 ### ⚠ BREAKING CHANGES
