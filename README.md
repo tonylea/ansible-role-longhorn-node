@@ -58,7 +58,7 @@ Tests cover both kinds of storage, each in its own Debian trixie container runni
 One disk is laid out like a freshly imaged Pi OS SSD; the other is empty, like a VM's second disk.
 They check the partition and filesystem sizes, the mount and its `fstab` entry, `iscsid`, `dm_crypt` and the k3s drop-in, that the role takes a partition as its device, that it refuses to format a disk with partitions whole, and that it refuses the old `longhorn_node_whole_disk` name.
 Before it converges, CI dry-runs the role (`--check --diff`) on the fresh containers, as a freshly imaged node would be, so a dry run must complete there.
-The dry run refreshes apt's package lists so that apt can find the packages it would install.
+Every run, dry or real, first refreshes apt's package lists, since a fresh host has none; in a dry run, that refresh is the one change the role makes.
 
 ```sh
 pip install -r requirements-test.txt
