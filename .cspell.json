@@ -41,6 +41,7 @@
     "partscan",
     "partx",
     "PKNAME",
+    "pkgcache",
     "resizefs",
     "secretlint",
     "selectattr",

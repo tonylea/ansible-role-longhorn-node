@@ -63,6 +63,7 @@ scenario:
     - check
     - converge
     - idempotence
+    - side_effect
     - verify
     - cleanup
     - destroy

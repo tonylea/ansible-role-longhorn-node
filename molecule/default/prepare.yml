@@ -71,3 +71,11 @@
       loop: "{{ apt_lists.files }}"
       loop_control:
         label: "{{ item.path }}"
+
+    - name: Remove the marks of apt's last refresh, as Debian's cloud image ships without them
+      ansible.builtin.file:
+        path: "{{ item }}"
+        state: absent
+      loop:
+        - /var/lib/apt/periodic/update-success-stamp
+        - /var/cache/apt/pkgcache.bin
