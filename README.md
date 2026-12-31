@@ -20,13 +20,14 @@ Longhorn's storage is one of two kinds:
   It only grows root, never shrinks it.
   The disk is found from where `/` is mounted, so the role works on SATA/USB (`sda`) and NVMe disks alike.
   Run it before anything that installs packages on a freshly imaged node, whose root partition is still the image's small size.
-- With `longhorn_node_whole_disk` set, a whole disk, such as a VM's second virtual disk.
-  The role formats the disk itself, with no partition table, and leaves root alone.
-  It stops if the disk has partitions, so it never formats the root disk or one holding other data.
+- With `longhorn_node_device` set, a device you give it: a disk with no partitions, such as a VM's second virtual disk, or a partition, such as `/dev/disk/by-partlabel/longhorn`.
+  The role formats the device itself, leaving an existing ext4 filesystem alone, and leaves root alone.
+  It stops if the device has partitions inside it, so it never formats the root disk or one holding other data.
+  The role stops at the start if `longhorn_node_whole_disk`, this variable's old name, is still set, so a stale inventory never falls back to a partition after root.
 
 k3s only applies node labels when a node first registers, so run this role before k3s is installed.
 
-Tested on Debian trixie (Raspberry Pi OS, and Debian's generic cloud image with a whole disk).
+Tested on Debian trixie (Raspberry Pi OS, and Debian's generic cloud image with a whole disk and a partition given as the device).
 
 ## Variables
 
@@ -35,7 +36,7 @@ Tested on Debian trixie (Raspberry Pi OS, and Debian's generic cloud image with 
 | `longhorn_node_data_disk` | `true` |
 | `longhorn_node_root_size_gib` | `32` |
 | `longhorn_node_data_path` | `/var/lib/longhorn` |
-| `longhorn_node_whole_disk` | `""`: a partition after root |
+| `longhorn_node_device` | `""`: a partition after root |
 | `longhorn_node_root_device` | the device mounted at `/` |
 
 ## Requirements
@@ -55,7 +56,7 @@ The `ansible.posix` and `community.general` collections, pinned in `requirements
 
 Tests cover both kinds of storage, each in its own Debian trixie container running systemd, on a real disk: a sparse file on a loop device.
 One disk is laid out like a freshly imaged Pi OS SSD; the other is empty, like a VM's second disk.
-They check the partition and filesystem sizes, the mount and its `fstab` entry, `iscsid`, `dm_crypt` and the k3s drop-in, and that the role refuses to format a disk with partitions whole.
+They check the partition and filesystem sizes, the mount and its `fstab` entry, `iscsid`, `dm_crypt` and the k3s drop-in, that the role takes a partition as its device, that it refuses to format a disk with partitions whole, and that it refuses the old `longhorn_node_whole_disk` name.
 
 ```sh
 pip install -r requirements-test.txt

@@ -1,3 +1,9 @@
+- name: Check the renamed device variable is used
+  ansible.builtin.assert:
+    that: longhorn_node_whole_disk is not defined
+    fail_msg: longhorn_node_whole_disk was renamed to longhorn_node_device. Rename it in your inventory.
+    quiet: true
+
 - name: Install Longhorn's prerequisites
   ansible.builtin.apt:
     name: [open-iscsi, nfs-common]
@@ -17,11 +23,11 @@
 
 - name: Give Longhorn a partition after root
   ansible.builtin.import_tasks: data_partition.yml
-  when: longhorn_node_data_disk | bool and longhorn_node_whole_disk | length == 0
+  when: longhorn_node_data_disk | bool and longhorn_node_device | length == 0
 
-- name: Give Longhorn a whole disk
-  ansible.builtin.import_tasks: whole_disk.yml
-  when: longhorn_node_data_disk | bool and longhorn_node_whole_disk | length > 0
+- name: Give Longhorn a given device
+  ansible.builtin.import_tasks: device.yml
+  when: longhorn_node_data_disk | bool and longhorn_node_device | length > 0
 
 - name: Mount Longhorn's storage and label the node
   ansible.builtin.import_tasks: data_mount.yml
