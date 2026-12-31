@@ -86,3 +86,4 @@
   ansible.builtin.set_fact:
     longhorn_node_data_device: >-
       {{ ((longhorn_node_table.stdout | from_json).partitiontable.partitions)[longhorn_node_root_partition | int].node }}
+  when: not ansible_check_mode or longhorn_node_has_data_partition | bool

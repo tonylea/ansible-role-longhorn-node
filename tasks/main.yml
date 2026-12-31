@@ -10,11 +10,16 @@
     state: present
     update_cache: true
 
+- name: Find the installed packages
+  ansible.builtin.package_facts:
+  when: ansible_check_mode
+
 - name: Keep the iSCSI daemon running
   ansible.builtin.systemd_service:
     name: iscsid
     enabled: true
     state: started
+  when: not ansible_check_mode or 'open-iscsi' in ansible_facts.packages
 
 - name: Load dm_crypt now and at every boot
   community.general.modprobe:
@@ -31,4 +36,4 @@
 
 - name: Mount Longhorn's storage and label the node
   ansible.builtin.import_tasks: data_mount.yml
-  when: longhorn_node_data_disk | bool
+  when: longhorn_node_data_disk | bool and longhorn_node_data_device is defined

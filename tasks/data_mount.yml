@@ -7,6 +7,7 @@
   ansible.builtin.command: blkid --match-tag UUID --output value {{ longhorn_node_data_device }}
   register: longhorn_node_data_uuid
   changed_when: false
+  failed_when: longhorn_node_data_uuid.rc != 0 and not ansible_check_mode
   check_mode: false
 
 - name: Mount Longhorn's storage
@@ -16,6 +17,7 @@
     fstype: ext4
     opts: defaults
     state: mounted
+  when: not ansible_check_mode or longhorn_node_data_uuid.stdout | length > 0
 
 - name: Create the k3s config drop-in directory
   ansible.builtin.file:
