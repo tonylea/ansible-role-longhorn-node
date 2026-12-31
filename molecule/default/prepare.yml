@@ -72,10 +72,14 @@
       loop_control:
         label: "{{ item.path }}"
 
-    - name: Remove the marks of apt's last refresh, as Debian's cloud image ships without them
+    - name: Remove the mark of apt's last successful refresh, as Debian's cloud image ships without it
       ansible.builtin.file:
-        path: "{{ item }}"
+        path: /var/lib/apt/periodic/update-success-stamp
         state: absent
-      loop:
-        - /var/lib/apt/periodic/update-success-stamp
-        - /var/cache/apt/pkgcache.bin
+
+    - name: Date apt's package lists directory long ago, as Debian's cloud image ships it
+      ansible.builtin.file:
+        path: /var/lib/apt/lists
+        state: directory
+        modification_time: "202001010000.00"
+        modification_time_format: "%Y%m%d%H%M.%S"
