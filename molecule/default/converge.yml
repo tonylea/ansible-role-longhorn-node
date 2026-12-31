@@ -22,4 +22,4 @@
   roles:
     - role: tonylea.longhorn_node
       vars:
-        longhorn_node_whole_disk: "{{ test_disk.stdout }}"
+        longhorn_node_device: "{{ test_disk.stdout }}"

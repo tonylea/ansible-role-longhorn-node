@@ -152,12 +152,12 @@
 
     - name: Give Longhorn the partitioned test disk whole
       block:
-        - name: Run the role's whole-disk tasks on it
+        - name: Run the role's given-device tasks on it
           ansible.builtin.include_role:
             name: tonylea.longhorn_node
-            tasks_from: whole_disk.yml
+            tasks_from: device.yml
           vars:
-            longhorn_node_whole_disk: "{{ test_root.stdout | regex_replace('p2$', '') }}"
+            longhorn_node_device: "{{ test_root.stdout | regex_replace('p2$', '') }}"
 
         - name: Note that the role went ahead
           ansible.builtin.set_fact:
@@ -177,3 +177,47 @@
         that:
           - refused
           - (table.stdout | from_json).partitiontable.partitions | length == 3
+
+- name: Verify the role accepts a partition as the device
+  hosts: partition
+  become: true
+  tasks:
+    - name: Find Longhorn's partition
+      ansible.builtin.command: findmnt --noheadings --output SOURCE /var/lib/longhorn
+      register: longhorn_partition
+      changed_when: false
+
+    - name: Run the role's given-device tasks on it
+      ansible.builtin.include_role:
+        name: tonylea.longhorn_node
+        tasks_from: device.yml
+      vars:
+        longhorn_node_device: "{{ longhorn_partition.stdout }}"
+
+    - name: The role takes the partition as Longhorn's storage
+      ansible.builtin.assert:
+        that: longhorn_node_data_device == longhorn_partition.stdout
+
+- name: Verify the role refuses the old variable name
+  hosts: partition
+  become: true
+  tasks:
+    - name: Run the role with longhorn_node_whole_disk set
+      block:
+        - name: Run the role
+          ansible.builtin.include_role:
+            name: tonylea.longhorn_node
+          vars:
+            longhorn_node_whole_disk: /dev/vdb
+
+        - name: Note that the role went ahead
+          ansible.builtin.set_fact:
+            refused_message: ""
+      rescue:
+        - name: Note why the role stopped
+          ansible.builtin.set_fact:
+            refused_message: "{{ ansible_failed_result.msg }}"
+
+    - name: The role stopped and said to rename the variable
+      ansible.builtin.assert:
+        that: "'longhorn_node_device' in refused_message"

@@ -37,6 +37,7 @@
     "noreply",
     "opts",
     "partitiontable",
+    "partlabel",
     "partscan",
     "partx",
     "PKNAME",
