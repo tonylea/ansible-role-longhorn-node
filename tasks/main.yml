@@ -4,26 +4,16 @@
     fail_msg: longhorn_node_whole_disk was renamed to longhorn_node_device. Rename it in your inventory.
     quiet: true
 
-- name: Check whether the apt module can run in check mode
-  ansible.builtin.command:
-    argv: ["{{ ansible_python.executable }}", -c, import apt]
-  register: longhorn_node_apt_module
-  changed_when: false
-  failed_when: false
-  check_mode: false
-
 - name: Refresh the package lists
   ansible.builtin.apt:
     update_cache: true
     cache_valid_time: 3600
   check_mode: false
-  when: not ansible_check_mode or longhorn_node_apt_module.rc == 0
 
 - name: Install Longhorn's prerequisites
   ansible.builtin.apt:
     name: [open-iscsi, nfs-common]
     state: present
-  when: not ansible_check_mode or longhorn_node_apt_module.rc == 0
 
 - name: Find the iSCSI daemon
   ansible.builtin.stat:
