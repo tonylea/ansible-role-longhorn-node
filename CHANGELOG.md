@@ -2,6 +2,17 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [2.0.0](https://github.com/tonylea/ansible-role-longhorn-node/compare/v1.2.2...v2.0.0) (2026-12-31)
+
+### ⚠ BREAKING CHANGES
+
+* longhorn_node_whole_disk is renamed to longhorn_node_device.
+  Inventories that set the old name now fail until they are updated.
+
+### Features
+
+* give Longhorn a given device, a disk or a partition ([6a407c5](https://github.com/tonylea/ansible-role-longhorn-node/commit/6a407c508b458e1d4c4a101c48d32dd8a86a9f6f))
+
 ## [1.2.2](https://github.com/tonylea/ansible-role-longhorn-node/compare/v1.2.1...v1.2.2) (2026-12-13)
 
 ### Bug Fixes
