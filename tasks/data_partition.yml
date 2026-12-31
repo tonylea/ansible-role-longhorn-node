@@ -2,7 +2,6 @@
   ansible.builtin.apt:
     name: [fdisk, e2fsprogs]
     state: present
-  when: not ansible_check_mode or longhorn_node_apt_module.rc == 0
 
 - name: Find the disk the root partition is on
   ansible.builtin.command: lsblk --noheadings --output PKNAME {{ longhorn_node_root_device }}
