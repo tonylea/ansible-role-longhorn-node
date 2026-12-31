@@ -2,6 +2,7 @@
   ansible.builtin.apt:
     name: e2fsprogs
     state: present
+  when: not ansible_check_mode or longhorn_node_apt_module.rc == 0
 
 - name: List the devices inside the given device
   ansible.builtin.command: lsblk --noheadings --list --output NAME {{ longhorn_node_device }}
